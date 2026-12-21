@@ -7,21 +7,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="bg-math"></div>
+  <div class="bg-math" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="top-left">
-      <div class="logo">R</div>
+      <div class="logo" aria-hidden="true">R</div>
       <div class="brand">RUDMAL</div>
-      <nav class="tabs">
+      <nav class="tabs" aria-label="Основная навигация">
         <a class="tab" href="#courses">Курсы</a>
         <a class="tab" href="#tests">Тесты</a>
         <a class="tab active" href="#compiler">Компилятор</a>
       </nav>
     </div>
-    <div class="account" id="openAuth">
-      <span class="user-icon">👤</span> Аккаунт
-    </div>
+    <button type="button" class="account" id="openAuth" aria-label="Открыть окно входа">
+      <span class="user-icon" aria-hidden="true">👤</span> Аккаунт
+    </button>
   </header>
 
   <main class="content">
@@ -84,16 +84,16 @@
     <section id="tests" class="tests">
       <h1>Тесты</h1>
       <div class="test-filters">
-        <button class="btn small">ОГЭ</button>
-        <button class="btn small">ЕГЭ</button>
-        <button class="btn primary small">Информатика</button>
+        <button type="button" class="btn small">ОГЭ</button>
+        <button type="button" class="btn small">ЕГЭ</button>
+        <button type="button" class="btn primary small">Информатика</button>
       </div>
       <div class="card test-head-card">
         <div>
           <h2>ОГЭ · Информатика</h2>
           <p class="muted">9 класс · 2026 · в банке 5</p>
         </div>
-        <button class="btn small">▶ Формат экзамена</button>
+        <button type="button" class="btn small">▶ Формат экзамена</button>
       </div>
       <div class="test-tabs">
         <span class="active">Тренировка</span>
@@ -107,14 +107,14 @@
           <b>Вариант учителя</b>
           <div class="row">
             <input type="text" placeholder="Код от учителя">
-            <button class="btn primary small">Открыть</button>
+            <button type="button" class="btn primary small">Открыть</button>
           </div>
         </div>
         <div class="card">
           <b>Поиск в каталоге</b>
           <div class="row">
             <input type="text" placeholder="Номер или текст задания">
-            <button class="btn primary small">Найти</button>
+            <button type="button" class="btn primary small">Найти</button>
           </div>
         </div>
         <div class="card">
@@ -128,8 +128,8 @@
             <span>13</span><span>14</span><span>15</span><span>16</span>
           </div>
           <div class="row">
-            <button class="btn small">Любая сложность</button>
-            <button class="btn primary small">Решать</button>
+            <button type="button" class="btn small">Любая сложность</button>
+            <button type="button" class="btn primary small">Решать</button>
           </div>
           <p class="muted">Ответ проверяется сразу. Кнопка «+» добавит следующее задание из выбранных номеров.</p>
         </div>
@@ -138,18 +138,18 @@
           <span class="chip">Декабрь 2026</span>
           <p class="muted">Решайте на время. Баллы, ответы и разбор появятся после сдачи.</p>
           <div class="variant-grid">
-            <button class="btn small">Вариант 1</button>
-            <button class="btn small">Вариант 2</button>
-            <button class="btn small">Вариант 3</button>
-            <button class="btn small">Вариант 4</button>
-            <button class="btn small">Вариант 5</button>
+            <button type="button" class="btn small">Вариант 1</button>
+            <button type="button" class="btn small">Вариант 2</button>
+            <button type="button" class="btn small">Вариант 3</button>
+            <button type="button" class="btn small">Вариант 4</button>
+            <button type="button" class="btn small">Вариант 5</button>
           </div>
           <p class="muted">Заданий: 1 · 3 мин. Варианты обновляются каждый месяц.</p>
-          <button class="btn small">Ваш персональный вариант</button>
+          <button type="button" class="btn small">Ваш персональный вариант</button>
           <p class="muted">Полный вариант откроется, когда в банке будут задания всех номеров. Пока нет №2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.</p>
         </div>
       </div>
-      <p class="muted">Создавать задания и выдавать работы можно после входа. <a href="#">Войти в аккаунт</a></p>
+      <p class="muted">Создавать задания и выдавать работы можно после входа. <a href="#authModal" data-open-auth>Войти в аккаунт</a></p>
     </section>
 
     <!-- Компилятор -->
@@ -158,8 +158,8 @@
       <p class="muted">Код и входные данные сохраняются в этом браузере отдельно для каждого языка.</p>
       <div class="compiler-row">
         <span class="label">Язык</span>
-        <button class="btn primary small">Python</button>
-        <button class="btn small">Сбросить</button>
+        <button type="button" class="btn primary small">Python</button>
+        <button type="button" class="btn small">Сбросить</button>
         <span class="status">Готово</span>
       </div>
       <p class="muted">Выводите результат через print(), читайте данные через input() — строка за строкой из поля ввода.</p>
@@ -171,8 +171,8 @@
         <b>Входные данные (input)</b>
         <textarea class="area" rows="3"></textarea>
         <div class="btns">
-          <button class="btn primary small">Запустить</button>
-          <button class="btn small">Остановить</button>
+          <button type="button" class="btn primary small">Запустить</button>
+          <button type="button" class="btn small">Остановить</button>
         </div>
       </div>
       <div class="output-block">
@@ -208,21 +208,21 @@
   </footer>
 
   <div class="modal-backdrop hidden" id="authModal">
-    <div class="modal">
-      <h2>Вход</h2>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <h2 id="authTitle">Вход</h2>
       <label for="login">Логин</label>
       <input type="text" id="login" autocomplete="username">
       <label for="password">Пароль</label>
       <input type="password" id="password" autocomplete="current-password">
-      <button class="btn primary full" id="submitBtn">Войти</button>
-      <button class="btn full" id="forgotBtn">Забыли пароль?</button>
-      <button class="btn full" id="regBtn">Зарегистрироваться</button>
+      <button type="button" class="btn primary full" id="submitBtn">Войти</button>
+      <button type="button" class="btn full" id="forgotBtn">Забыли пароль?</button>
+      <button type="button" class="btn full" id="regBtn">Зарегистрироваться</button>
       <p class="modal-note">
         Нажимая «Войти», вы продолжаете использовать Rudmal на условиях
         <a href="#">Пользовательского соглашения</a> и
         <a href="#">Политики обработки персональных данных</a>.
       </p>
-      <button class="btn full" id="phoneBtn">Войти по телефону</button>
+      <button type="button" class="btn full" id="phoneBtn">Войти по телефону</button>
       <div id="statusBox" class="error hidden"></div>
     </div>
   </div>
