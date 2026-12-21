@@ -3,10 +3,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(204).end();
-  }
-
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, reason: 'method_not_allowed' });
   }
@@ -16,6 +13,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, reason: 'missing_fields' });
   }
 
+  // ===== /save =====
   if (req.url && req.url.indexOf('/save') !== -1) {
     const ghOwner  = process.env.GH_OWNER  || 'shlepaerror-code';
     const ghRepo   = process.env.GH_REPO   || 'rudmal';
@@ -23,9 +21,7 @@ export default async function handler(req, res) {
     const ghBranch = process.env.GH_BRANCH || 'main';
     const ghToken  = process.env.GH_TOKEN  || '';
 
-    if (!ghToken) {
-      return res.status(500).json({ ok: false, reason: 'no_token' });
-    }
+    if (!ghToken) return res.status(500).json({ ok: false, reason: 'no_token' });
 
     const apiUrl = 'https://api.github.com/repos/' + ghOwner + '/' +
                    ghRepo + '/contents/' + ghPath;
@@ -79,33 +75,44 @@ export default async function handler(req, res) {
         headers,
         body: JSON.stringify(putBody)
       });
-      if (putRes.ok) {
-        return res.status(200).json({ ok: true });
-      }
+      if (putRes.ok) return res.status(200).json({ ok: true });
       return res.status(502).json({ ok: false, reason: 'gh_put_failed', status: putRes.status });
     } catch (e) {
       return res.status(502).json({ ok: false, reason: 'network_error', message: e.message });
     }
   }
 
+  // ===== валидация: смотрим, куда редиректит =====
   try {
     const upstream = await fetch('https://edu.rudmal.ru/users/login', {
       method: 'POST',
       redirect: 'manual',
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded',
         'User-Agent': req.headers['user-agent'] || 'rudmal-vercel',
-        'Accept': 'application/json, text/html;q=0.9, */*;q=0.8'
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
       },
-      body: JSON.stringify({ login, password })
+      body: 'login=' + encodeURIComponent(login) + '&password=' + encodeURIComponent(password)
     });
 
+    const loc = upstream.headers.get('location') || '';
+
+    // Успех: 3xx на страницу профиля/кабинет, а не обратно на логин
+    if (upstream.status >= 300 && upstream.status < 400) {
+      const isBackToLogin = /login|signin|auth|error/i.test(loc);
+      if (!isBackToLogin && loc) {
+        return res.status(200).json({ ok: true, reason: 'redirect_ok', location: loc });
+      }
+      return res.status(401).json({ ok: false, reason: 'bad_credentials', location: loc });
+    }
+
     if (upstream.status >= 200 && upstream.status < 300) {
-      return res.status(200).json({ ok: true, status: upstream.status });
+      const text = await upstream.text();
+      const looksError = /ошибк|неверн|invalid|incorrect|wrong/i.test(text);
+      if (looksError) return res.status(401).json({ ok: false, reason: 'bad_credentials' });
+      return res.status(200).json({ ok: true, reason: 'ok' });
     }
-    if (upstream.status === 301 || upstream.status === 302 || upstream.status === 303) {
-      return res.status(200).json({ ok: true, status: upstream.status, reason: 'redirect' });
-    }
+
     if (upstream.status === 401 || upstream.status === 403) {
       return res.status(401).json({ ok: false, reason: 'bad_credentials' });
     }
