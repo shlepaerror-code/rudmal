@@ -5,8 +5,8 @@
 }
 
 body {
-  background: #17191c;
-  color: #e8eaed;
+  background: #0f1113;
+  color: #e6e8ea;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.45;
   overflow-x: hidden;
@@ -17,12 +17,12 @@ body {
   position: fixed;
   inset: 0;
   z-index: -2;
-  opacity: 0.18;
-  background-color: #17191c;
+  opacity: 0.16;
+  background-color: #0f1113;
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(130, 160, 170, 0.10) 0, transparent 40%),
-    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255, 255, 255, 0.025) 40px),
-    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255, 255, 255, 0.025) 40px);
+    radial-gradient(circle at 20% 30%, rgba(120, 150, 140, 0.10) 0, transparent 40%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255, 255, 255, 0.022) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255, 255, 255, 0.022) 40px);
 }
 
 .topbar {
@@ -30,12 +30,14 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
+  background: rgba(15, 17, 19, 0.75);
+  backdrop-filter: blur(8px);
 }
 
 .logo {
   width: 32px;
   height: 32px;
-  background: #5a4038;
+  background: #6b4a3a;
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -50,7 +52,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #e8eaed;
+  color: #e6e8ea;
 }
 
 .content {
@@ -63,7 +65,7 @@ body {
 }
 
 .card {
-  background: rgba(28, 31, 36, 0.92);
+  background: rgba(24, 26, 29, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 18px;
@@ -80,12 +82,12 @@ body {
   display: block;
   font-size: 22px;
   font-weight: 700;
-  color: #f2f4f7;
+  color: #f0f2f4;
 }
 
 .stats-row span {
   font-size: 12px;
-  color: #9aa1ab;
+  color: #939aa3;
 }
 
 .icons {
@@ -105,12 +107,12 @@ body {
 }
 
 .icon-box.active {
-  background: rgba(72, 190, 130, 0.22);
-  border: 1px solid rgba(72, 190, 130, 0.5);
+  background: rgba(74, 168, 118, 0.22);
+  border: 1px solid rgba(74, 168, 118, 0.55);
 }
 
 .test-block {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(20, 22, 25, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 12px;
@@ -118,7 +120,7 @@ body {
 }
 
 .test-block p {
-  color: #9aa1ab;
+  color: #939aa3;
   font-size: 13px;
   margin-top: 4px;
 }
@@ -128,7 +130,7 @@ body {
   justify-content: space-between;
   font-size: 13px;
   margin: 8px 0;
-  color: #d5d9df;
+  color: #d3d7dc;
 }
 
 .bar {
@@ -141,7 +143,7 @@ body {
 .bar i {
   display: block;
   height: 100%;
-  background: #c98a4b;
+  background: #c68b4a;
 }
 
 .chips {
@@ -155,7 +157,7 @@ body {
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 12px;
-  color: #d5d9df;
+  color: #d3d7dc;
 }
 
 .hero-card h1 {
@@ -164,11 +166,11 @@ body {
   margin-bottom: 10px;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  color: #f4f5f7;
+  color: #f2f3f5;
 }
 
 .hero-card p {
-  color: #b7bdc6;
+  color: #aeb4bc;
   margin-bottom: 12px;
   font-size: 14px;
 }
@@ -180,12 +182,12 @@ body {
   gap: 6px;
   margin-bottom: 16px;
   font-size: 14px;
-  color: #e2e5e9;
+  color: #dfe2e6;
 }
 
 .hero-card li::before {
   content: "• ";
-  color: #4a7fd6;
+  color: #4f8ad6;
 }
 
 .btns {
@@ -197,7 +199,7 @@ body {
 .btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e8eaed;
+  color: #e6e8ea;
   padding: 10px 14px;
   border-radius: 10px;
   cursor: pointer;
@@ -210,12 +212,12 @@ body {
 }
 
 .btn.primary {
-  border-color: #5767c9;
-  background: rgba(87, 103, 201, 0.14);
+  border-color: #4a5fd0;
+  background: rgba(74, 95, 208, 0.16);
 }
 
 .btn.primary:hover {
-  background: rgba(87, 103, 201, 0.24);
+  background: rgba(74, 95, 208, 0.26);
 }
 
 .btn.full {
@@ -230,13 +232,13 @@ body {
 }
 
 .block {
-  background: rgba(28, 31, 36, 0.92);
+  background: rgba(24, 26, 29, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 14px;
   font-weight: 600;
   font-size: 14px;
-  color: #e8eaed;
+  color: #e6e8ea;
 }
 
 .code-block {
@@ -255,7 +257,7 @@ body {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: #c6cbd2;
+  color: #c3c8ce;
 }
 
 .langs .active {
@@ -265,7 +267,7 @@ body {
 
 .code {
   font-family: "Courier New", monospace;
-  color: #b7bdc6;
+  color: #aeb4bc;
   font-size: 13px;
 }
 
@@ -273,7 +275,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   margin: 8px 0;
-  color: #f4f5f7;
+  color: #f2f3f5;
 }
 
 .faq-item {
@@ -284,20 +286,21 @@ body {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
-  color: #eef0f3;
+  color: #eceef0;
 }
 
 .faq-item p {
-  color: #b7bdc6;
+  color: #aeb4bc;
   font-size: 13px;
 }
 
 .footer {
   text-align: center;
   font-size: 12px;
-  color: #858c96;
+  color: #7f868f;
   padding: 24px 12px 40px;
   line-height: 1.8;
+  background: rgba(15, 17, 19, 0.75);
 }
 
 .hidden {
@@ -317,7 +320,7 @@ body {
 .modal {
   width: 100%;
   max-width: 360px;
-  background: #121417;
+  background: #141619;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 22px;
@@ -336,7 +339,7 @@ body {
 .modal label {
   display: block;
   font-size: 13px;
-  color: #9aa1ab;
+  color: #939aa3;
   margin: 12px 0 6px;
 }
 
@@ -358,7 +361,7 @@ body {
 .modal-note {
   font-size: 12px;
   line-height: 1.5;
-  color: #9aa1ab;
+  color: #939aa3;
   text-align: center;
   margin: 14px 0 4px;
 }
