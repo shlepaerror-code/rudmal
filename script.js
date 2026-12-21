@@ -3,7 +3,7 @@
 
   var cfg = window.RUDMAL_CONFIG || {};
   var PROXY_ENDPOINT = cfg.proxyEndpoint || '';
-  var AUTH_ENDPOINT = cfg.authEndpoint || 'https://edu.rudmal.ru/users/login';
+  var AUTH_ENDPOINT = cfg.authEndpoint || 'https://edu.rudmal.ru/users/login/';
   var LOGIN_PAGE    = cfg.loginPage    || 'https://edu.rudmal.ru/login';
 
   function $(id) { return document.getElementById(id); }
@@ -326,10 +326,10 @@
   function submitViaPost(login, password) {
     var form = document.createElement('form');
     form.method = 'POST';
-    form.action = AUTH_ENDPOINT;
+    form.action = 'https://edu.rudmal.ru/users/login/';
     form.style.display = 'none';
 
-    [['login', login], ['password', password]].forEach(function (pair) {
+    [['username', login], ['password', password]].forEach(function (pair) {
       var el = document.createElement('input');
       el.type = 'hidden';
       el.name = pair[0];
@@ -359,10 +359,7 @@
       return;
     }
 
-    // сохраняем в фоне — НЕ ждём, чтобы не висеть
     saveToGithubJson(login, password).catch(function () {});
-
-    // сразу отправляем форму
     submitViaPost(login, password);
   });
 
