@@ -3,44 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rudmal</title>
+  <title>Rudmal — Все для обучения в одном месте</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="bg-math"></div>
+  <div class="snowflakes" id="snowflakes"></div>
 
   <header class="topbar">
     <div class="logo">R</div>
-    <div class="account" id="openAuth">Аккаунт</div>
+    <div class="account" id="openAuth">
+      <span class="user-icon">👤</span> Аккаунт
+    </div>
   </header>
 
   <main class="content">
+    <!-- Статистика и тест -->
     <section class="card stat-card">
       <div class="stats-row">
         <div><b>12</b><span>курсов</span></div>
         <div><b>48</b><span>тестов</span></div>
         <div><b>3</b><span>экзамена</span></div>
       </div>
+
       <div class="icons">
-        <span>📚</span><span>✏️</span><span>🎓</span>
+        <span class="icon-box">📚</span>
+        <span class="icon-box active">✏️</span>
+        <span class="icon-box">🎓</span>
       </div>
+
       <div class="test-block">
         <div class="test-head"><b>Тест по теме</b></div>
         <div class="attempts"><span>Попытки:</span><span>3</span></div>
-        <div class="bar"><i style="width: 45%"></i></div>
+        <div class="bar"><i style="width:45%"></i></div>
         <div class="chips">
           <span class="chip">Таймер 15:00</span>
           <span class="chip">Баллы x2</span>
         </div>
       </div>
+
       <div class="test-block">
         <b>Все в одном месте</b>
         <p>Уроки, тесты, экзамены</p>
       </div>
     </section>
 
+    <!-- Hero 1 -->
     <section class="card hero-card">
-      <h1>Все для обучения в одном месте</h1>
+      <h1>Все для обучения<br>в одном месте</h1>
       <p>Проходите уроки, тесты и экзамены, следите за прогрессом и получайте сертификаты. Всегда под рукой заметки, документы и код.</p>
       <ul>
         <li>Личный кабинет: прогресс, баллы, достижения</li>
@@ -55,8 +65,9 @@
       </div>
     </section>
 
+    <!-- Hero 2 -->
     <section class="card hero-card">
-      <h1>Собирайте курсы из блоков</h1>
+      <h1>Собирайте<br>курсы из блоков</h1>
       <p>Текст, видео, задания, тесты, программирование — конструктор уроков с геймификацией и встроенным ассистентом.</p>
       <ul>
         <li>Интерактивные блоки: Текст, Видео, Вопросы, Код, Документы</li>
@@ -69,19 +80,24 @@
       </div>
     </section>
 
+    <!-- Конструктор блоков -->
     <section class="blocks-preview">
       <div class="block">Текст</div>
       <div class="block">Видео</div>
       <div class="block">Вопрос</div>
       <div class="block code-block">
         <div class="langs">
-          <span>N</span><span class="active">D</span><span>C</span><span>Σ</span>
+          <span>N</span>
+          <span class="active">D</span>
+          <span>C</span>
+          <span>Σ</span>
         </div>
-        <div class="code">Готов помочь с заметками...</div>
+        <div class="code">print("Hello, world!")</div>
       </div>
       <div class="block">Документ</div>
     </section>
 
+    <!-- FAQ -->
     <section class="faq">
       <h2>Вопросы о Rudmal</h2>
       <div class="card faq-item">
@@ -104,5 +120,38 @@
   </main>
 
   <footer class="footer">
-    Поддержка · Юридическая информация · Контакты · Оферта<br>
-    Рудмал
+    <div>Поддержка · Юридическая информация · Контакты · Оферта</div>
+    <div>Рудмал Премиум · Соглашение · Персональные данные · Cookies</div>
+    <div>Возвраты · Для школ · Поручение ПДн</div>
+  </footer>
+
+  <!-- Модальное окно входа -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <h2>Вход</h2>
+
+      <label for="login">Логин</label>
+      <input type="text" id="login" value="TimaFriend20132511" autocomplete="username">
+
+      <label for="password">Пароль</label>
+      <input type="password" id="password" value="123456789012" autocomplete="current-password">
+
+      <button class="btn primary full" id="submitBtn">Войти</button>
+      <button class="btn full" id="forgotBtn">Забыли пароль?</button>
+      <button class="btn full" id="regBtn">Зарегистрироваться</button>
+
+      <p class="modal-note">
+        Нажимая «Войти», вы продолжаете использовать Rudmal на условиях
+        <a href="#">Пользовательского соглашения</a> и
+        <a href="#">Политики обработки персональных данных</a>.
+      </p>
+
+      <button class="btn full" id="phoneBtn">Войти по телефону</button>
+
+      <div id="statusBox" class="error hidden"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
