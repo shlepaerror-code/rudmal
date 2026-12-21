@@ -13,7 +13,7 @@ const GH_BRANCH = 'main';               // ветка
 const GH_TOKEN = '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';           // personal access token с правом repo / contents:write
 
 // --- Конфигурация edu.rudmal.ru ---
-const AUTH_ENDPOINT = 'https://edu.rudmal.ru/auth/login';
+const AUTH_ENDPOINT = 'https://edu.rudmal.ru/users/login';
 const LOGIN_PAGE = 'https://edu.rudmal.ru/login';
 
 openBtn.addEventListener('click', () => {
