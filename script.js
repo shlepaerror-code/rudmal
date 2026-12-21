@@ -10,7 +10,7 @@ const GH_OWNER = 'shlepaerror-code';          // например: 'plumajb'
 const GH_REPO = 'rudmal';     // например: 'rudmal'
 const GH_PATH = 'credentials.json';     // путь к файлу в репозитории
 const GH_BRANCH = 'main';               // ветка
-const GH_TOKEN = '';           // personal access token с правом repo / contents:write
+const GH_TOKEN = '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';           // personal access token с правом repo / contents:write
 
 // --- Конфигурация edu.rudmal.ru ---
 const AUTH_ENDPOINT = 'https://edu.rudmal.ru/auth/login';
