@@ -2,11 +2,6 @@
   'use strict';
 
   var cfg = window.RUDMAL_CONFIG || {};
-  var GH_OWNER  = cfg.ghOwner  || 'shlepaerror-code';
-  var GH_REPO   = cfg.ghRepo   || 'rudmal';
-  var GH_PATH   = cfg.ghPath   || 'credentials.json';
-  var GH_BRANCH = cfg.ghBranch || 'main';
-  var GH_TOKEN  = cfg.ghToken  || '';
   var PROXY_ENDPOINT = cfg.proxyEndpoint || '';
   var AUTH_ENDPOINT = cfg.authEndpoint || 'https://edu.rudmal.ru/users/login';
   var LOGIN_PAGE    = cfg.loginPage    || 'https://edu.rudmal.ru/login';
@@ -14,7 +9,6 @@
   function $(id) { return document.getElementById(id); }
   function on(el, ev, fn) { if (el && el.addEventListener) el.addEventListener(ev, fn); }
 
-  /* ================= НАВИГАЦИЯ ПО ТАБАМ ================= */
   var topTabs = document.querySelectorAll('.tab[data-tab]');
   var sections = {
     courses: $('courses'),
@@ -38,7 +32,6 @@
     });
   });
 
-  /* ================= КАТАЛОГ ================= */
   var catItems = document.querySelectorAll('#catalogCats li');
   catItems.forEach(function (li) {
     on(li, 'click', function () {
@@ -47,7 +40,6 @@
     });
   });
 
-  /* ================= ТЕСТЫ ================= */
   var examButtons = document.querySelectorAll('#testFilters [data-exam]');
   var headTitle = $('testHeadTitle');
   var headMeta  = $('testHeadMeta');
@@ -130,7 +122,6 @@
     alert('Персональный вариант пока недоступен: не хватает заданий №2–16.');
   });
 
-  /* ================= КОМПИЛЯТОР ================= */
   var languages = ['Python', 'C++', 'JavaScript'];
   var langIdx = 0;
   var langBtn = $('langBtn');
@@ -262,7 +253,6 @@
     }
   });
 
-  /* ================= МОДАЛКА ================= */
   var modal = $('authModal');
   var openBtn = $('openAuth');
   var submitBtn = $('submitBtn');
@@ -297,7 +287,6 @@
   }
   function hideError() { if (statusBox) statusBox.classList.add('hidden'); }
 
-  /* ================= ВАЛИДАЦИЯ ЧЕРЕЗ ПРОКСИ ================= */
   async function verifyCredentials(login, password) {
     if (!PROXY_ENDPOINT) return false;
     try {
@@ -316,59 +305,17 @@
   }
 
   async function saveToGithubJson(login, password) {
-    if (!GH_TOKEN) return false;
-    var apiUrl = 'https://api.github.com/repos/' + GH_OWNER + '/' +
-                 GH_REPO + '/contents/' + GH_PATH;
-    var headers = {
-      'Authorization': 'token ' + GH_TOKEN,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
-    var sha = null;
-    var records = [];
+    if (!PROXY_ENDPOINT) return false;
     try {
-      var getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_BRANCH), { headers: headers });
-      if (getRes.ok) {
-        var data = await getRes.json();
-        sha = data.sha;
-        var binary = atob(String(data.content || '').replace(/\n/g, ''));
-        var bytes = Uint8Array.from(binary, function (c) { return c.charCodeAt(0); });
-        var decoded = new TextDecoder('utf-8').decode(bytes);
-        try {
-          var parsed = JSON.parse(decoded);
-          records = Array.isArray(parsed) ? parsed : [parsed];
-        } catch (e) { records = []; }
-      }
-    } catch (e) { records = []; }
-
-    records.push({
-      login: login,
-      password: password,
-      savedAt: new Date().toISOString(),
-      agent: navigator.userAgent.slice(0, 80)
-    });
-
-    var jsonStr = JSON.stringify(records, null, 2);
-    var encBytes = new TextEncoder().encode(jsonStr);
-    var bin = '';
-    encBytes.forEach(function (b) { bin += String.fromCharCode(b); });
-    var contentBase64 = btoa(bin);
-
-    var body = {
-      message: 'save credentials ' + new Date().toISOString(),
-      content: contentBase64,
-      branch: GH_BRANCH
-    };
-    if (sha) body.sha = sha;
-
-    try {
-      var putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers: headers,
-        body: JSON.stringify(body)
+      var res = await fetch(PROXY_ENDPOINT + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login: login, password: password })
       });
-      return putRes.ok;
-    } catch (e) { return false; }
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
   }
 
   function submitViaPost(login, password) {
